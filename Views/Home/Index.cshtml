@@ -1,0 +1,565 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Bootstrap CSS & JS + Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    body {
+        background: #f8fafc;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #1e293b;
+        margin: 0;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    /* Hero Carousel - Professional Look */
+    .hero-carousel {
+        height: 70vh;
+    }
+
+        .hero-carousel .carousel-item {
+            height: 70vh;
+            background-color: #1e293b; /* fallback */
+            position: relative;
+        }
+
+            .hero-carousel .carousel-item img {
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+                filter: brightness(75%); /* dark overlay for readability */
+            }
+
+    .carousel-caption {
+        background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 100%);
+        border-radius: 20px;
+        padding: 30px 40px;
+        bottom: 20%;
+        left: 10%;
+        right: auto;
+        width: fit-content;
+        max-width: 700px;
+        text-align: left;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+        .carousel-caption h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+            .carousel-caption h2 .highlight {
+                color: #ffd700;
+            }
+
+        .carousel-caption p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+    .btn-primary-shop {
+        background-color: #ffd700;
+        color: #1e293b;
+        padding: 12px 30px;
+        font-weight: 600;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: background 0.3s ease;
+        display: inline-block;
+    }
+
+        .btn-primary-shop:hover {
+            background-color: #e5c100;
+        }
+
+    .carousel-indicators [data-bs-target] {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #fff;
+        opacity: 0.5;
+    }
+
+    .carousel-indicators .active {
+        opacity: 1;
+        background-color: #ffd700;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        background-color: rgba(0,0,0,0.4);
+        border-radius: 50%;
+        padding: 20px;
+    }
+
+    /* Category Filters */
+    .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .category-filters {
+        margin: 40px 0 20px 0;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+        .category-filters .btn {
+            border-radius: 20px;
+            padding: 10px 22px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #ddd;
+            background: white;
+            color: #475569;
+            transition: all 0.3s ease;
+        }
+
+            .category-filters .btn.active, .category-filters .btn:hover {
+                background-color: #2563eb;
+                color: white;
+                border-color: #2563eb;
+            }
+
+    /* Featured Products */
+    .featured-products h3 {
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill,minmax(230px,1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.25);
+        }
+
+    .product-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 12px;
+        color: white;
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        text-transform: uppercase;
+    }
+
+        .badge.new {
+            background-color: #22c55e;
+        }
+
+        .badge.sale {
+            background-color: #ef4444;
+        }
+
+        .badge.sold {
+            background-color: #f97316;
+        }
+
+    .product-body {
+        padding: 15px 18px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-title {
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        flex-grow: 1;
+        color: #1e293b;
+    }
+
+    .rating {
+        color: #facc15;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+    }
+
+        .rating i {
+            margin-right: 3px;
+        }
+
+    .review-count {
+        margin-left: 8px;
+        font-size: 0.85rem;
+        color: #64748b;
+    }
+
+    .price {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #2563eb;
+        margin-bottom: 12px;
+    }
+
+    .btn-add-cart {
+        background-color: #2563eb;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 0;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        margin-top: auto;
+        transition: background 0.3s ease;
+    }
+
+        .btn-add-cart:hover {
+            background-color: #1e40af;
+        }
+
+    /* Services */
+    .services-section {
+        display: flex;
+        justify-content: space-around;
+        margin: 50px 0;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .service-item {
+        text-align: center;
+        max-width: 220px;
+    }
+
+    .service-icon {
+        font-size: 36px;
+        color: #2563eb;
+        margin-bottom: 15px;
+    }
+
+    .service-title {
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #1e293b;
+    }
+
+    .service-desc {
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+        background-color: #1e293b;
+        color: white;
+        padding: 40px 20px;
+        font-size: 0.9rem;
+        margin-top: 60px;
+    }
+
+    .footer-columns {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+
+    .footer-column {
+        min-width: 180px;
+        max-width: 280px;
+    }
+
+    footer h5 {
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: white;
+    }
+
+    footer ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+        footer ul li {
+            margin-bottom: 8px;
+        }
+
+            footer ul li a {
+                color: #94a3b8;
+                transition: color 0.3s ease;
+            }
+
+                footer ul li a:hover {
+                    color: white;
+                }
+
+    .contact-info p, .contact-info a {
+        color: #94a3b8;
+        margin: 5px 0;
+        text-decoration: none;
+        display: block;
+    }
+
+    .social-icons a {
+        font-size: 24px;
+        margin-right: 12px;
+        color: white;
+        transition: color 0.3s ease;
+    }
+
+        .social-icons a:hover {
+            color: #2563eb;
+        }
+</style>
+
+<!-- Professional Hero Carousel with Captions -->
+<section class="hero-carousel">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <!-- Slides -->
+        <!-- Professional Full‑Width Hero Carousel -->
+        <section class="hero-carousel" style="width: 100%; overflow: hidden;">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <!-- Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <!-- Slides -->
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                             alt="iPhone 15 Pro"
+                             class="d-block w-100">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h2>Latest <span class="highlight">iPhone 15 Pro</span></h2>
+                            <p>Experience the power of the A17 Pro chip. Pre-order now and get AirPods free.</p>
+                            <a href="#" class="btn-primary-shop">Shop Now</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                             alt="Samsung Galaxy S24"
+                             class="d-block w-100">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h2>Galaxy <span class="highlight">S24 Ultra</span></h2>
+                            <p>Save up to $300 with trade-in. Plus 0% financing for 24 months.</p>
+                            <a href="#" class="btn-primary-shop">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                             alt="Wireless Headphones"
+                             class="d-block w-100">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h2>Premium <span class="highlight">Audio</span></h2>
+                            <p>Noise‑cancelling headphones and earbuds up to 40% off. Limited time only.</p>
+                            <a href="#" class="btn-primary-shop">Shop Audio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</section>
+
+<!-- Category Filters (unchanged) -->
+<div class="container">
+    <section class="category-filters mb-4">
+        <button class="btn active">All Products</button>
+        <button class="btn">Smartphones</button>
+        <button class="btn">Accessories</button>
+        <button class="btn">Special Offers</button>
+    </section>
+</div>
+
+<!-- Featured Products (unchanged, but ensure images exist; replace with placeholders if needed) -->
+<div class="container">
+    <section class="featured-products">
+        <h3>Featured Products</h3>
+        <div class="products-grid">
+            <div class="product-card position-relative">
+                <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="iPhone 15 Pro Max" class="product-img" />
+                <span class="badge sale">Hot Deal</span>
+                <div class="product-body">
+                    <h5 class="product-title">iPhone 15 Pro Max</h5>
+                    <div class="rating">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        <span class="review-count">(562)</span>
+                    </div>
+                    <div class="price">$1199</div>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card position-relative">
+                <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Samsung Galaxy S24 Ultra" class="product-img" />
+                <span class="badge sale">Sale</span>
+                <div class="product-body">
+                    <h5 class="product-title">Samsung Galaxy S24 Ultra</h5>
+                    <div class="rating">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star"></i><i class="bi bi-star"></i>
+                        <span class="review-count">(417)</span>
+                    </div>
+                    <div class="price">$1099</div>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card position-relative">
+                <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Premium Wireless Headphones" class="product-img" />
+                <span class="badge new">New</span>
+                <div class="product-body">
+                    <h5 class="product-title">Premium Wireless Headphones</h5>
+                    <div class="rating">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <span class="review-count">(289)</span>
+                    </div>
+                    <div class="price">$249</div>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card position-relative">
+                <img src="https://images.unsplash.com/photo-1603351154351-5e2d2c9744c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="AirPods Pro (2nd Gen)" class="product-img" />
+                <span class="badge sold">Sold Out</span>
+                <div class="product-body">
+                    <h5 class="product-title">AirPods Pro (2nd Gen)</h5>
+                    <div class="rating">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star"></i><i class="bi bi-star"></i>
+                        <span class="review-count">(132)</span>
+                    </div>
+                    <div class="price">$199</div>
+                    <button class="btn-add-cart" disabled style="opacity: 0.6; cursor: not-allowed;">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Services Section -->
+<div class="container">
+    <section class="services-section">
+        <div class="service-item">
+            <i class="bi bi-truck service-icon"></i>
+            <h6 class="service-title">Free Shipping</h6>
+            <p class="service-desc">On orders over $100</p>
+        </div>
+        <div class="service-item">
+            <i class="bi bi-lock service-icon"></i>
+            <h6 class="service-title">Secure Payment</h6>
+            <p class="service-desc">100% secure transactions</p>
+        </div>
+        <div class="service-item">
+            <i class="bi bi-arrow-counterclockwise service-icon"></i>
+            <h6 class="service-title">Easy Returns</h6>
+            <p class="service-desc">30-day return policy</p>
+        </div>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-columns">
+        <div class="footer-column">
+            <h5>MobiShop</h5>
+            <p>Your trusted destination for the latest smartphones and mobile accessories at unbeatable prices.</p>
+        </div>
+        <div class="footer-column">
+            <h5>Quick Links</h5>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h5>Customer Service</h5>
+            <ul>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Warranty</a></li>
+            </ul>
+        </div>
+        <div class="footer-column contact-info">
+            <h5>Contact Us</h5>
+            <p>+1 (888) 123-4567</p>
+            <p>support@mobishop.com</p>
+            <p>123 Tech Street, CA 90210</p>
+            <div class="social-icons mt-2">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
